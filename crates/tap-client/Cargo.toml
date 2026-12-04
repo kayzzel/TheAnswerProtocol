@@ -1,0 +1,4 @@
+[package]
+name = "tap-client"
+version.workspace = true
+edition.workspace = true
