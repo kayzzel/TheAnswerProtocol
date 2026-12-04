@@ -1,0 +1,4 @@
+[package]
+name = "tap-gui"
+version.workspace = true
+edition.workspace = true

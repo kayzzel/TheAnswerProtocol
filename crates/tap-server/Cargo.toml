@@ -1,0 +1,4 @@
+[package]
+name = "tap-server"
+version.workspace = true
+edition.workspace = true

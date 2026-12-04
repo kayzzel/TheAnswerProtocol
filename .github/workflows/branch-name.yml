@@ -1,0 +1,29 @@
+name: Check branch name
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  check-branch-name:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        env:
+          # On pull_request events the checked branch is the PR source
+          # (head_ref); on push events it is the pushed branch (ref_name).
+          BRANCH: ${{ github.head_ref != '' && github.head_ref || github.ref_name }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^(feats|fix|refactor|docs|ci|exp|other)/[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "Branch '$BRANCH' does not follow the naming convention."
+            echo "Branch names must be: <type>/<kebab-case-name>"
+            echo "Allowed types: feats, fix, refactor, docs, ci, exp, other"
+            exit 1
+          fi
+          echo "Branch '$BRANCH' follows the naming convention."

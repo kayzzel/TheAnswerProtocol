@@ -1,0 +1,33 @@
+name: Lint Code
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Check out the PR source branch by name instead of the synthetic
+          # merge ref (refs/pull/N/merge), whose fetch fails on GitHub's
+          # side, and instead of a raw sha, which checkout treats as a ref
+          # name. The branch fetch is the same mechanism push events use.
+          # Lint runs on the branch tip; a push made after the event
+          # triggers a fresh run anyway.
+          ref: ${{ github.event.pull_request.head.ref }}
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache cargo build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run lint
+        run: make lint
