@@ -1,0 +1,43 @@
+name: Lint Code
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    env:
+      # This repository uses the SHA-256 object format. actions/checkout
+      # inits its local repository with the SHA-1 default, which cannot
+      # fetch from a SHA-256 remote ("mismatched algorithms: client
+      # sha1; server sha256"). These env vars inject the git config
+      # init.defaultObjectFormat=sha256 into every git invocation of the
+      # job, so checkout's internal `git init` matches the server format.
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: init.defaultObjectFormat
+      GIT_CONFIG_VALUE_0: sha256
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Check out the PR source branch by name instead of the synthetic
+          # merge ref (refs/pull/N/merge), whose fetch fails on GitHub's
+          # side, and instead of a raw sha, which checkout treats as a ref
+          # name. The branch fetch is the same mechanism push events use.
+          # Lint runs on the branch tip; a push made after the event
+          # triggers a fresh run anyway.
+          ref: ${{ github.event.pull_request.head.ref }}
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache cargo build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run lint
+        run: make lint
