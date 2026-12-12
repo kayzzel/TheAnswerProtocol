@@ -25,7 +25,7 @@ pub enum EventType {
     PresenceLeave,
     RoomChat,
     GlobalChat,
-    GroupChaT,
+    GroupChat,
     Players,
 }
 
@@ -34,9 +34,9 @@ pub enum ObjectType {
     Item,
     Npc,
     Room,
-    ChatsCOPE,
+    Chatscope,
     Group,
-    PlayeR,
+    Player,
 }
 
 // STRUCTS

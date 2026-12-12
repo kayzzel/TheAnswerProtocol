@@ -8,7 +8,7 @@ pub enum ErrorCode {
     AlreadyInGroup = 402,
     NotFound = 404,
     NpcNotHostile = 405,
-    NoQuestAvailablE = 406,
+    NoQuestAvailable = 406,
     ConnectionFailed = 900,
     SendFailed = 901,
 }
