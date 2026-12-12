@@ -6,55 +6,55 @@ Those are struct and enum used by the protocol to communicate with the UI and th
 
 ```rust
 enum EventType {
-    CONNECT,
-    LOOK,
-    MOVE,
-    QUIT,
-    CHAT,
-    WHO,
-    GROUP_CREATE,
-    GROUP_INVITE,
-    GROUP_JOIN,
-    GROUP_LEAVE,
-    TAKE,
-    DROP,
-    INVENTORY,
-    TALK,
-    ATTACK,
-    STATUS,
-    QUEST,
-    QUESTS,
-    PRESENCE_ENTER,
-    PRESENCE_LEAVE,
-    ROOM_CHAT,
-    GLOBAL_CHAT,
-    GROUP_CHAT,
-    PLAYERS,
+    Connect,
+    Look,
+    Move,
+    Quit,
+    Chat,
+    Who,
+    GroupCreate,
+    GroupInvite,
+    GroupJoin,
+    GroupLeave,
+    Take,
+    Drop,
+    Inventory,
+    Talk,
+    Attack,
+    Status,
+    Quest,
+    Quests,
+    PresenceEnter,
+    PresenceLeave,
+    RoomChat,
+    GlobalChat,
+    GroupChat,
+    Players,
 };
 
 enum ObjectType {
-    QUEST,
-    ITEM,
-    NPC,
-    ROOM,
-    CHATSCOPE,
-    GROUP,
-    PLAYER,
+    Quest,
+    Item,
+    Npc,
+    Room,
+    Chatscope,
+    Group,
+    Player,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u16)]
 enum ErrorCode {
     Ok = 200,
-    NAME_IN_USE = 201,
-    NO_EXIT = 301,
-    NOT_IN_GROUP = 401,
-    ALREADY_IN_GROUP = 402,
-    NOT_FOUND = 404,
-    NPC_NOT_HOSTILE = 405,
-    NO_QUEST_AVAILABLE = 406,
-    CONNECTION_FAILED = 900,
-    SEND_FAILED = 901,
+    NameInUse = 201,
+    NoExit = 301,
+    NotInGroup = 401,
+    AlreadyInGroup = 402,
+    NotFound = 404,
+    NpcNotHostile = 405,
+    NoQuestAvailable = 406,
+    ConnectionFailed = 900,
+    SendFailed = 901,
 }
 ```
 
@@ -252,9 +252,9 @@ __client -> server -> client__
 
 client send     ->   ClientEvent { event_type: EventType::ATTACK, object: Object{ object_type: ObjectType::NPC, name: <npc_name>, id: <npc_id>}, content: None}
 server receive  ->   ServerEvent { event_type: EventType::ATTACK, player: <player_name>, object: Object{ object_type: ObjectType::NPC, name: <npc_name>, id: <npc_id>}, content: None}
-server send     ->   **if error**   Error { err: ErrorCode::__NOT_FOUND/NPC_NOT_HOSTILE__, message: __"NPC_NOT_FOUND"/"NPC_NOT_HOSTILE"__}
+server send     ->   **if error**   Error { err: ErrorCode::__NotFound/NpcNotHostile__, message: __"NPC_NOT_FOUND"/"NPC_NOT_HOSTILE"__}
                      **else**       ServerEvent { event_type: EventType::ATTACK, player: <player_name>, object: None, content: {<exchange_result>}}
-client receive  ->   **if error**   Error { err: ErrorCode::__NOT_FOUND/NPC_NOT_HOSTILE__, message: __"NPC_NOT_FOUND"/"NPC_NOT_HOSTILE"__}
+client receive  ->   **if error**   Error { err: ErrorCode::__NotFound/NpcNotHostile__, message: __"NPC_NOT_FOUND"/"NPC_NOT_HOSTILE"__}
                      **else**       ClientEvent { event_type: EventType::ATTACK, object: None, content: {<exchange_result>}}
 
 ### STATUS
@@ -272,9 +272,9 @@ __client -> server -> client__
 
 client send     ->   ClientEvent { event_type: EventType::QUEST, object: Object{ object_type: ObjectType::QUEST, name: <npc_name>, id: <quest_id>}, content: None}
 server receive  ->   ServerEvent { event_type: EventType::QUEST, player: <player_name>, object: Object{ object_type: ObjectType::QUEST, name: <npc_name>, id: <quest_id>}, content: None}
-server send     ->   **if error**   Error { err: ErrorCode::__NOT_FOUND/NO_QUEST_AVAILABLE__, message: __"NPC_NOT_FOUND"/"NO_QUEST_AVAILABLE"__}
+server send     ->   **if error**   Error { err: ErrorCode::__NotFound/NoQuestAvailable__, message: __"NPC_NOT_FOUND"/"NO_QUEST_AVAILABLE"__}
                      **else**       ServerEvent { event_type: EventType::QUEST, player: <player_name>, object: None, content: {<quest_info>}}
-client receive  ->   **if error**   Error { err: ErrorCode::__NOT_FOUND/NO_QUEST_AVAILABLE__, message: __"NPC_NOT_FOUND"/"NO_QUEST_AVAILABLE"__}
+client receive  ->   **if error**   Error { err: ErrorCode::__NotFound/NoQuestAvailable__, message: __"NPC_NOT_FOUND"/"NO_QUEST_AVAILABLE"__}
                      **else**       ClientEvent { event_type: EventType::QUEST, object: None, content: {<quest_info>}}
 
 ### QUESTS
