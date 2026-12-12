@@ -2,3 +2,6 @@
 name = "tap-server"
 version.workspace = true
 edition.workspace = true
+
+[dependencies]
+tap-protocol = { workspace = true }
