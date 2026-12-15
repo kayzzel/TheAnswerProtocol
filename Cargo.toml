@@ -10,3 +10,8 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
+
+[workspace.dependencies]
+tap-protocol = { path = "crates/tap-protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
